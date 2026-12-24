@@ -1,0 +1,40 @@
+[project]
+name = "financial-audit-monitor"
+version = "1.0.0"
+description = "Accounts payable auditing pipeline with SQL rules, measured detection quality and a Power BI dashboard"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "pandas==3.1.2",
+    "psycopg[binary]==3.3.11",
+    "pydantic-settings==2.16.4",
+    "pyyaml==6.0.5",
+    "sqlalchemy==2.1.10",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/audit_monitor"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+# The generator needs reproducible pseudo-random data, not cryptographic randomness.
+ignore = ["S311"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]

@@ -1,0 +1,18 @@
+seed: 42
+start_date: 2026-01-01
+months: 6
+
+vendor_count: 50
+invoice_count: 1000
+payment_count: 1000
+
+# Planted anomalies, as a share of invoice_count.
+duplicate_rate: 0.020
+unusual_amount_rate: 0.025
+unknown_vendor_rate: 0.015
+# Number of split obligations (each one has three invoices).
+split_rate: 0.010
+
+# Malformed records added on top of the counts above to exercise the ETL.
+malformed_invoice_count: 14
+malformed_payment_count: 8

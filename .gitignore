@@ -4,6 +4,19 @@
 *.pem
 *.key
 
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+
+data/
+
+# Power BI Desktop per-user state
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
 Thumbs.db
 .DS_Store
 *.swp

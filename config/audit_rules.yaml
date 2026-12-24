@@ -1,0 +1,29 @@
+# Every field except "enabled" is passed to the matching SQL file as a bind parameter.
+
+duplicate_invoice:
+  enabled: true
+  severity: HIGH
+
+supplier_deviation:
+  enabled: true
+  severity: MEDIUM
+  # Earlier invoices a supplier needs before its amounts are judged.
+  minimum_history: 5
+  # Modified z-score cut-off recommended by Iglewicz and Hoaglin (1993).
+  deviation_threshold: 3.5
+  # Lower bound for the spread, as a share of the median. Without it, a supplier
+  # that always bills the same amount would be flagged for a one-cent change.
+  minimum_scale_ratio: 0.05
+  minimum_absolute_difference: 200.00
+
+unknown_supplier:
+  enabled: true
+  severity: HIGH
+  # References that do not match are reported as invalid instead of unregistered.
+  vendor_code_pattern: "^VND-[0-9]{4}$"
+
+payment_splitting:
+  enabled: true
+  severity: HIGH
+  # Largest distance, in days, between the first and the last payment of a group.
+  window_days: 7
