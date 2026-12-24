@@ -1,0 +1,53 @@
+name: Daily audit
+
+# Each execution starts with an empty PostgreSQL and rebuilds everything from the seed.
+# It shows that the pipeline is reproducible; it does not accumulate history.
+on:
+  schedule:
+    - cron: "0 6 * * *" # 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: audit_monitor
+          POSTGRES_USER: audit_monitor
+          POSTGRES_PASSWORD: ci-only
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U audit_monitor"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      POSTGRES_PASSWORD: ci-only
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      - name: Generate synthetic data
+        run: uv run python scripts/generate_data.py
+      - name: Run ETL, audit rules, metrics and exports
+        run: |
+          set -o pipefail
+          uv run python scripts/run_pipeline.py | tee pipeline.txt
+          { echo '```'; cat pipeline.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Validate metrics and reports
+        run: uv run pytest tests/test_metrics.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: audit-reports
+          path: reports/
+          if-no-files-found: error
+          retention-days: 14
