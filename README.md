@@ -16,7 +16,7 @@ Finds accounts payable exceptions with SQL audit rules and measures how reliable
 
 An accounts payable department can pay the same invoice twice, accept a bill from a supplier nobody registered, or approve several small payments that should have been one large payment with a second signature. This project loads invoices and payments into PostgreSQL, looks for these situations with SQL rules, and shows the exceptions in Power BI for manual review.
 
-The data is synthetic and the anomalies are planted on purpose. That makes it possible to check each finding against a known answer instead of assuming that the rules work.
+The data is synthetic and the anomalies are planted, so each finding is checked against a known answer.
 
 <div align="center">
 <img src="docs/media/dashboard.png" alt="Power BI dashboard with 1,000 invoices, 70 exceptions, detection precision of 95.7% and recall of 93.1%, findings by rule, monthly trend, top suppliers and invoices to review" width="1036">
@@ -34,7 +34,7 @@ Run with 1,000 invoices, 1,000 payments and 72 planted anomalies (seed 42):
 | Payment splitting | 8 | 3 | 2 | 72.7% | 80.0% | 76.2% |
 | **Overall** | **67** | **3** | **5** | **95.7%** | **93.1%** | **94.4%** |
 
-The findings cover 87 distinct invoices worth 480,128.02. This is the amount under review, not a loss. The ETL refused 22 malformed records.
+The findings cover 87 distinct invoices worth 480,128.02. This is the amount under review. The ETL refused 22 malformed records.
 
 The thresholds were calibrated on other seeds. [Audit rules and detection quality](docs/audit-rules.md) explains the calibration and the cause of each of the 8 errors.
 
@@ -179,7 +179,7 @@ The tests cover the generator, the validation, the load, each audit rule with it
 | [CI](.github/workflows/ci.yml) | Push to `main` and pull requests | Linting, unit tests and integration tests |
 | [Daily audit](.github/workflows/daily-audit.yml) | Every day at 06:00 UTC, or manually | Complete pipeline, with the reports as an artifact for 14 days |
 
-The daily workflow starts with an empty database each time. It proves that the results can be reproduced and does not build up history.
+The daily workflow starts with an empty database each time. It keeps no history.
 
 ## Project structure
 
@@ -221,6 +221,8 @@ Licensed under the [MIT License](LICENSE).
 
 ## Author
 
-**VictorVSI**
+<div align="center">
 
-[GitHub](https://github.com/victorvsi)
+[![VictorVSI on GitHub](https://img.shields.io/badge/GitHub-VictorVSI-0A84FF?logo=github&logoColor=white)](https://github.com/victorvsi)
+
+</div>
