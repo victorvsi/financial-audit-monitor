@@ -1,0 +1,33 @@
+/// Records refused by the ETL in the exported run.
+table EtlRejections
+
+	column RejectionID
+		dataType: int64
+		isKey
+		summarizeBy: none
+		sourceColumn: RejectionID
+
+	column SourceTable
+		dataType: string
+		summarizeBy: none
+		sourceColumn: SourceTable
+
+	column SourceRecordID
+		dataType: string
+		summarizeBy: none
+		sourceColumn: SourceRecordID
+
+	column Reason
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Reason
+
+	partition EtlRejections = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("etl_rejections"),
+				    Typed = Table.TransformColumnTypes(Source, {{"rejection_id", Int64.Type}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"rejection_id", "RejectionID"}, {"source_table", "SourceTable"}, {"source_record_id", "SourceRecordID"}, {"rejection_reason", "Reason"}})
+				in
+				    Renamed

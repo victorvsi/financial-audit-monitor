@@ -1,0 +1,98 @@
+/// Holds the measures. It has no data.
+table Metrics
+
+	/// Accepted invoices.
+	measure 'Total Invoices' = COUNTROWS(FactInvoices)
+		formatString: #,##0
+
+	/// Accepted payments.
+	measure 'Total Payments' = COUNTROWS(FactPayments)
+		formatString: #,##0
+
+	/// Findings that affect the invoices in the filter context.
+	measure 'Total Findings' = DISTINCTCOUNT(BridgeFindingInvoice[FindingID])
+		formatString: #,##0
+
+	/// Invoices with at least one finding, each counted once.
+	measure 'Distinct Affected Invoices' = DISTINCTCOUNT(BridgeFindingInvoice[InvoiceID])
+		formatString: #,##0
+
+	/// Value of the distinct invoices under review. Not a loss: an invoice with several findings adds its amount once.
+	measure 'Potential Exposure' =
+			CALCULATE(
+			    SUM(FactInvoices[Amount]),
+			    TREATAS(VALUES(BridgeFindingInvoice[InvoiceID]), FactInvoices[InvoiceID])
+			)
+		formatString: #,##0.00
+
+	/// Findings of a single month. Blank in totals, because a finding can cover invoices of two months.
+	measure 'Monthly Findings' = IF(HASONEVALUE(DimDate[MonthStart]), [Total Findings])
+		formatString: #,##0
+
+	/// Findings that match a planted anomaly.
+	measure 'True Positives' =
+			VAR Detected = VALUES(FactAuditFindings[AnomalyKey])
+			VAR Expected = VALUES(FactExpectedAnomalies[AnomalyKey])
+			RETURN
+			    IF(
+			        NOT (ISEMPTY(Detected) && ISEMPTY(Expected)),
+			        COUNTROWS(INTERSECT(Detected, Expected)) + 0
+			    )
+		formatString: #,##0
+
+	/// Findings without a planted anomaly.
+	measure 'False Positives' =
+			VAR Detected = VALUES(FactAuditFindings[AnomalyKey])
+			VAR Expected = VALUES(FactExpectedAnomalies[AnomalyKey])
+			RETURN
+			    IF(
+			        NOT (ISEMPTY(Detected) && ISEMPTY(Expected)),
+			        COUNTROWS(EXCEPT(Detected, Expected)) + 0
+			    )
+		formatString: #,##0
+
+	/// Planted anomalies that no rule reported.
+	measure 'False Negatives' =
+			VAR Detected = VALUES(FactAuditFindings[AnomalyKey])
+			VAR Expected = VALUES(FactExpectedAnomalies[AnomalyKey])
+			RETURN
+			    IF(
+			        NOT (ISEMPTY(Detected) && ISEMPTY(Expected)),
+			        COUNTROWS(EXCEPT(Expected, Detected)) + 0
+			    )
+		formatString: #,##0
+
+	/// Share of findings that are planted anomalies. Blank when nothing was detected.
+	measure 'Detection Precision' = DIVIDE([True Positives], [True Positives] + [False Positives])
+		formatString: 0.0%
+
+	/// Share of planted anomalies that were found. Blank when nothing was planted.
+	measure 'Detection Recall' = DIVIDE([True Positives], [True Positives] + [False Negatives])
+		formatString: 0.0%
+
+	/// Harmonic mean of precision and recall.
+	measure 'F1 Score' = DIVIDE(2 * [True Positives], 2 * [True Positives] + [False Positives] + [False Negatives])
+		formatString: 0.0%
+
+	/// Potential Exposure scaled for chart labels.
+	measure 'Potential Exposure (Thousands)' = DIVIDE([Potential Exposure], 1000)
+		formatString: #,##0
+
+	/// Orders suppliers by findings and breaks ties by exposure, so that a top 10 has ten rows. The conversion avoids the four decimal places of the currency type.
+	measure 'Findings Rank' = [Total Findings] + DIVIDE(CONVERT([Potential Exposure], DOUBLE), 1000000000)
+		formatString: 0.000000
+
+	/// Source records refused by the ETL.
+	measure 'Rejected Records' = COUNTROWS(EtlRejections)
+		formatString: #,##0
+
+	column Placeholder
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition Metrics = m
+		mode: import
+		source =
+				#table(type table [Placeholder = text], {})

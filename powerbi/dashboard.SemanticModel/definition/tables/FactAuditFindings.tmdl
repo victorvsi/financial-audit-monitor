@@ -1,0 +1,61 @@
+/// One row per finding of the exported run.
+table FactAuditFindings
+
+	column FindingID
+		dataType: int64
+		isKey
+		summarizeBy: none
+		sourceColumn: FindingID
+
+	column RuleCode
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: RuleCode
+
+	column AnomalyKey
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: AnomalyKey
+
+	column Severity
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Severity
+
+	column DetectedAmount
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: none
+		sourceColumn: DetectedAmount
+
+	column Description
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Description
+
+	column DetectedOn
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: DetectedOn
+
+	column Status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Status
+
+	partition FactAuditFindings = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("audit_findings", ""),
+				    AnomalyKey = Table.AddColumn(Source, "AnomalyKey", each Text.Combine({[rule_code], [entity_type], [entity_id]}, "|"), type text),
+				    DetectedOn = Table.AddColumn(AnomalyKey, "DetectedOn", each DateTimeZone.FromText([detected_at], "en-US"), type datetimezone),
+				    DateOnly = Table.TransformColumns(DetectedOn, {{"DetectedOn", each DateTime.Date(DateTimeZone.RemoveZone(DateTimeZone.ToUtc(_))), type date}}),
+				    Typed = Table.TransformColumnTypes(DateOnly, {{"finding_id", Int64.Type}, {"detected_amount", Currency.Type}}, "en-US"),
+				    Selected = Table.SelectColumns(Typed, {"finding_id", "rule_code", "AnomalyKey", "severity", "detected_amount", "description", "DetectedOn", "investigation_status"}),
+				    Renamed = Table.RenameColumns(Selected, {{"finding_id", "FindingID"}, {"rule_code", "RuleCode"}, {"severity", "Severity"}, {"detected_amount", "DetectedAmount"}, {"description", "Description"}, {"investigation_status", "Status"}})
+				in
+				    Renamed

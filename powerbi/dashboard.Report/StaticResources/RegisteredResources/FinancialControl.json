@@ -1,0 +1,36 @@
+{
+  "name": "Financial Control",
+  "dataColors": [
+    "#0B1F3A",
+    "#D98E04",
+    "#B83227",
+    "#2F6FB5",
+    "#2E7D4F",
+    "#5B6675",
+    "#8FA3BC",
+    "#C9D3E0"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1D2733",
+  "tableAccent": "#0B1F3A",
+  "good": "#2E7D4F",
+  "neutral": "#D98E04",
+  "bad": "#B83227",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#1D2733"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#0B1F3A"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 24,
+      "color": "#0B1F3A"
+    }
+  }
+}

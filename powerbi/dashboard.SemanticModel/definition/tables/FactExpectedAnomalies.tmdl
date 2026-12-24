@@ -1,0 +1,43 @@
+/// Anomalies planted by the data generator.
+table FactExpectedAnomalies
+
+	column ExpectedAnomalyID
+		dataType: int64
+		isKey
+		summarizeBy: none
+		sourceColumn: ExpectedAnomalyID
+
+	column RuleCode
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: RuleCode
+
+	column AnomalyKey
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: AnomalyKey
+
+	column ExpectedAmount
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: none
+		sourceColumn: ExpectedAmount
+
+	column Scenario
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Scenario
+
+	partition FactExpectedAnomalies = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("expected_anomalies"),
+				    AnomalyKey = Table.AddColumn(Source, "AnomalyKey", each Text.Combine({[rule_code], [entity_type], [entity_id]}, "|"), type text),
+				    Typed = Table.TransformColumnTypes(AnomalyKey, {{"expected_anomaly_id", Int64.Type}, {"expected_amount", Currency.Type}}, "en-US"),
+				    Selected = Table.SelectColumns(Typed, {"expected_anomaly_id", "rule_code", "AnomalyKey", "expected_amount", "scenario_id"}),
+				    Renamed = Table.RenameColumns(Selected, {{"expected_anomaly_id", "ExpectedAnomalyID"}, {"rule_code", "RuleCode"}, {"expected_amount", "ExpectedAmount"}, {"scenario_id", "Scenario"}})
+				in
+				    Renamed

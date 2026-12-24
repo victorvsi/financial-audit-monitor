@@ -1,0 +1,22 @@
+/// Invoices affected by each finding. A payment splitting finding covers several.
+table BridgeFindingInvoice
+
+	column FindingID
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: FindingID
+
+	column InvoiceID
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: InvoiceID
+
+	partition BridgeFindingInvoice = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("finding_invoices"),
+				    Typed = Table.TransformColumnTypes(Source, {{"finding_id", Int64.Type}, {"invoice_id", Int64.Type}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"finding_id", "FindingID"}, {"invoice_id", "InvoiceID"}})
+				in
+				    Renamed

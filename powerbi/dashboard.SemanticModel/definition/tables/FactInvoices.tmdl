@@ -1,0 +1,53 @@
+/// One row per accepted invoice.
+table FactInvoices
+
+	column InvoiceID
+		dataType: int64
+		isKey
+		summarizeBy: none
+		sourceColumn: InvoiceID
+
+	column SupplierKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: SupplierKey
+
+	column InvoiceNumber
+		dataType: string
+		summarizeBy: none
+		sourceColumn: InvoiceNumber
+
+	column SupplierReference
+		dataType: string
+		summarizeBy: none
+		sourceColumn: SupplierReference
+
+	column Amount
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: none
+		sourceColumn: Amount
+
+	column IssueDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: IssueDate
+
+	column DueDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: DueDate
+
+	partition FactInvoices = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("invoices"),
+				    Typed = Table.TransformColumnTypes(Source, {{"invoice_id", Int64.Type}, {"vendor_id", Int64.Type}, {"amount", Currency.Type}, {"issue_date", type date}, {"due_date", type date}}, "en-US"),
+				    SupplierKey = Table.ReplaceValue(Typed, null, 0, Replacer.ReplaceValue, {"vendor_id"}),
+				    Renamed = Table.RenameColumns(SupplierKey, {{"invoice_id", "InvoiceID"}, {"vendor_id", "SupplierKey"}, {"vendor_reference", "SupplierReference"}, {"invoice_number", "InvoiceNumber"}, {"amount", "Amount"}, {"issue_date", "IssueDate"}, {"due_date", "DueDate"}})
+				in
+				    Renamed

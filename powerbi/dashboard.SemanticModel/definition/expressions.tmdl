@@ -1,0 +1,14 @@
+/// Folder with the exported reports. Change it to the reports folder of your clone.
+expression ReportsFolder = "C:\dev\financial-audit-monitor\reports" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+/// Reads one exported CSV file as text. Types are set in each table, always with the en-US culture.
+expression LoadCsv =
+		(name as text, optional subfolder as text) as table =>
+		let
+		    Folder = if subfolder = null then "model\" else subfolder,
+		    Content = File.Contents(ReportsFolder & "\" & Folder & name & ".csv"),
+		    Source = Csv.Document(Content, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		    BlankAsNull = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted))
+		in
+		    BlankAsNull

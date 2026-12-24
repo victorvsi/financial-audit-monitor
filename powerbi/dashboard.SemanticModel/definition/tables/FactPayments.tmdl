@@ -1,0 +1,52 @@
+/// One row per accepted payment.
+table FactPayments
+
+	column PaymentID
+		dataType: int64
+		isKey
+		summarizeBy: none
+		sourceColumn: PaymentID
+
+	column InvoiceID
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: InvoiceID
+
+	column SupplierKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: SupplierKey
+
+	column Obligation
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Obligation
+
+	column Amount
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: none
+		sourceColumn: Amount
+
+	column PaymentDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: PaymentDate
+
+	column ApprovalStatus
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ApprovalStatus
+
+	partition FactPayments = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("payments"),
+				    Typed = Table.TransformColumnTypes(Source, {{"payment_id", Int64.Type}, {"invoice_id", Int64.Type}, {"vendor_id", Int64.Type}, {"amount", Currency.Type}, {"payment_date", type date}}, "en-US"),
+				    SupplierKey = Table.ReplaceValue(Typed, null, 0, Replacer.ReplaceValue, {"vendor_id"}),
+				    Renamed = Table.RenameColumns(SupplierKey, {{"payment_id", "PaymentID"}, {"invoice_id", "InvoiceID"}, {"vendor_id", "SupplierKey"}, {"obligation_reference", "Obligation"}, {"amount", "Amount"}, {"payment_date", "PaymentDate"}, {"approval_status", "ApprovalStatus"}})
+				in
+				    Renamed

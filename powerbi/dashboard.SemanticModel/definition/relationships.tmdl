@@ -1,0 +1,31 @@
+relationship FactInvoices_DimSupplier
+	fromColumn: FactInvoices.SupplierKey
+	toColumn: DimSupplier.SupplierKey
+
+relationship FactInvoices_DimDate
+	fromColumn: FactInvoices.IssueDate
+	toColumn: DimDate.Date
+
+relationship FactPayments_DimSupplier
+	fromColumn: FactPayments.SupplierKey
+	toColumn: DimSupplier.SupplierKey
+
+relationship FactPayments_DimDate
+	fromColumn: FactPayments.PaymentDate
+	toColumn: DimDate.Date
+
+relationship FactAuditFindings_DimAuditRule
+	fromColumn: FactAuditFindings.RuleCode
+	toColumn: DimAuditRule.RuleCode
+
+relationship FactExpectedAnomalies_DimAuditRule
+	fromColumn: FactExpectedAnomalies.RuleCode
+	toColumn: DimAuditRule.RuleCode
+
+relationship BridgeFindingInvoice_FactAuditFindings
+	fromColumn: BridgeFindingInvoice.FindingID
+	toColumn: FactAuditFindings.FindingID
+
+relationship BridgeFindingInvoice_FactInvoices
+	fromColumn: BridgeFindingInvoice.InvoiceID
+	toColumn: FactInvoices.InvoiceID

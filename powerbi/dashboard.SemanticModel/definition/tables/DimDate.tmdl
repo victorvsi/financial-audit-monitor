@@ -1,0 +1,37 @@
+/// Calendar from the first invoice month to the last payment month.
+table DimDate
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: MonthStart
+
+	column MonthStart
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    InvoiceDates = List.Transform(LoadCsv("invoices")[issue_date], each Date.FromText(_, "en-US")),
+				    PaymentDates = List.Transform(LoadCsv("payments")[payment_date], each Date.FromText(_, "en-US")),
+				    FirstDate = Date.StartOfMonth(List.Min(InvoiceDates)),
+				    LastDate = Date.EndOfMonth(List.Max(PaymentDates)),
+				    Dates = List.Dates(FirstDate, Duration.Days(LastDate - FirstDate) + 1, #duration(1, 0, 0, 0)),
+				    Source = Table.FromList(Dates, Splitter.SplitByNothing(), type table [Date = date]),
+				    MonthStart = Table.AddColumn(Source, "MonthStart", each Date.StartOfMonth([Date]), type date),
+				    Month = Table.AddColumn(MonthStart, "Month", each Date.ToText([Date], [Format = "MMM yyyy", Culture = "en-US"]), type text)
+				in
+				    Month

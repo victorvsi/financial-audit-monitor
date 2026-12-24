@@ -1,0 +1,39 @@
+/// Audit rules with display names.
+table DimAuditRule
+
+	column RuleCode
+		dataType: string
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: RuleCode
+
+	column Rule
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Rule
+		sortByColumn: RuleOrder
+
+	column RuleOrder
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: RuleOrder
+
+	column Signal
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Signal
+
+	partition DimAuditRule = m
+		mode: import
+		source =
+				#table(
+				    type table [RuleCode = text, Rule = text, RuleOrder = Int64.Type, Signal = text],
+				    {
+				        {"DUPLICATE_INVOICE", "Duplicate invoice", 1, "Billing identifier repeated on a later invoice"},
+				        {"SUPPLIER_DEVIATION", "Unusual amount", 2, "Amount far from the supplier history"},
+				        {"UNKNOWN_SUPPLIER", "Unknown supplier", 3, "Supplier missing from the registry"},
+				        {"PAYMENT_SPLITTING", "Payment splitting", 4, "Related payments that exceed the approval limit together"}
+				    }
+				)

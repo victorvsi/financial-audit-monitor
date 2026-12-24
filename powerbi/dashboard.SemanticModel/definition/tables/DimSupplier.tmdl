@@ -1,0 +1,43 @@
+/// Registered suppliers plus one row for invoices without a registration.
+table DimSupplier
+
+	column SupplierKey
+		dataType: int64
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: SupplierKey
+
+	column SupplierCode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: SupplierCode
+
+	column Supplier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Supplier
+
+	column ApprovalLimit
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: none
+		sourceColumn: ApprovalLimit
+
+	column Status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Status
+
+	partition DimSupplier = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("suppliers"),
+				    Typed = Table.TransformColumnTypes(Source, {{"vendor_id", Int64.Type}, {"approval_limit", Currency.Type}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"vendor_id", "SupplierKey"}, {"vendor_code", "SupplierCode"}, {"vendor_name", "Supplier"}, {"approval_limit", "ApprovalLimit"}, {"status", "Status"}}),
+				    // Invoices without a registered supplier point to this row instead of a blank one.
+				    Unregistered = #table(Value.Type(Renamed), {{0, "n/a", "Not in registry", null, "UNKNOWN"}}),
+				    Combined = Table.Combine({Renamed, Unregistered})
+				in
+				    Combined
