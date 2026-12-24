@@ -158,7 +158,7 @@ uv run python scripts/run_pipeline.py --reset
 
 ## Power BI dashboard
 
-The dashboard is a Power BI project with a star schema, Power Query transformations and DAX measures stored as text. Open `powerbi/dashboard.pbip`, set the `ReportsFolder` parameter and refresh.
+Open `powerbi/dashboard.pbix` to see the dashboard with the data of the run above. The same model is stored as text in `powerbi/dashboard.pbip`, so that changes to measures, queries and visuals can be reviewed.
 
 See [Power BI dashboard](powerbi/README.md) for the data model, the measures and the refresh steps.
 

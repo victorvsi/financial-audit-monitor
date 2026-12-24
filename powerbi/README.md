@@ -4,16 +4,19 @@
 
 | File | Content |
 |---|---|
-| `dashboard.pbip` | Power BI project. Open this file in Power BI Desktop |
+| `dashboard.pbix` | Dashboard with the data of the reported run |
+| `dashboard.pbip` | The same dashboard as a Power BI project, without data |
 | `dashboard.SemanticModel/` | Tables, Power Query, relationships and DAX measures in TMDL |
 | `dashboard.Report/` | Page, visuals and theme in JSON |
 
 ## Opening the dashboard
 
-The project stores the definition of the dashboard without its data, so the first opening needs a refresh.
+Open `dashboard.pbix` in Power BI Desktop. No refresh is needed to see the reported run.
+
+To load another run, or to open `dashboard.pbip`:
 
 1. Run the pipeline, or use the exports already in the `reports` folder.
-2. Open `dashboard.pbip` and go to **Transform data > Edit parameters**.
+2. Open the file and go to **Transform data > Edit parameters**.
 3. Set `ReportsFolder` to the full path of the `reports` folder in your clone.
 4. Select **Refresh**.
 
