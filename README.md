@@ -14,7 +14,7 @@ Finds accounts payable exceptions with SQL audit rules and measures how reliable
 
 ## Overview
 
-An accounts payable department can pay the same invoice twice, accept a bill from a supplier nobody registered, or approve several small payments that should have been one large payment with a second signature. This project loads invoices and payments into PostgreSQL, looks for these situations with SQL rules before the money leaves, and shows the exceptions in Power BI for manual review.
+An accounts payable department can pay the same invoice twice, accept a bill from a supplier nobody registered, or approve several small payments that should have been one large payment with a second signature. This project loads invoices and payments into PostgreSQL, looks for these situations with SQL rules, and shows the exceptions in Power BI for manual review.
 
 The data is synthetic and the anomalies are planted on purpose. That makes it possible to check each finding against a known answer instead of assuming that the rules work.
 
