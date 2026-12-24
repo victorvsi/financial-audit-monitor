@@ -9,11 +9,12 @@ supplier_deviation:
   severity: MEDIUM
   # Earlier invoices a supplier needs before its amounts are judged.
   minimum_history: 5
-  # Modified z-score cut-off recommended by Iglewicz and Hoaglin (1993).
-  deviation_threshold: 3.5
+  # Distance from the median, in robust standard deviations. This value and the next
+  # one were chosen with scripts/calibrate_deviation.py.
+  deviation_threshold: 5.0
   # Lower bound for the spread, as a share of the median. Without it, a supplier
   # that always bills the same amount would be flagged for a one-cent change.
-  minimum_scale_ratio: 0.05
+  minimum_scale_ratio: 0.10
   minimum_absolute_difference: 200.00
 
 unknown_supplier:
