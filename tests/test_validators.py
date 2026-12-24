@@ -66,6 +66,8 @@ def test_valid_invoice_is_normalized():
         ("abc", "is not a number"),
         ("NaN", "is not a number"),
         ("Infinity", "is not a number"),
+        ("1_000", "is not a number"),
+        ("1e3", "is not a number"),
         ("10000000000000.00", "is too large"),
     ],
 )

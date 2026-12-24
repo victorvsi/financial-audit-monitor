@@ -7,7 +7,7 @@ import re
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from datetime import date, datetime
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 from typing import Any
 
 type RawRecord = Mapping[str, str]
@@ -66,17 +66,14 @@ class _Reader:
 
 
 def parse_amount(value: str) -> Decimal:
-    try:
-        amount = Decimal(value)
-    except InvalidOperation:
-        raise ValueError("is not a number") from None
-    if not amount.is_finite():
+    # Decimal() alone would also accept "1_000", "1e3" and "NaN".
+    if not re.fullmatch(r"-?[0-9]+(\.[0-9]+)?", value):
         raise ValueError("is not a number")
+    amount = Decimal(value)
     if amount < 0:
         raise ValueError("must not be negative")
     if amount > MAX_AMOUNT:
         raise ValueError("is too large")
-    # Rounding would change a financial value without anyone noticing.
     if amount != amount.quantize(CENT):
         raise ValueError("has more than two decimal places")
     return amount.quantize(CENT)
