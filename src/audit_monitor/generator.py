@@ -407,7 +407,6 @@ def _finalize(state: _State) -> Dataset:
 
 
 def _vendor_record(state: _State, vendor: _Vendor) -> Record:
-    # Optional metadata is missing for some registered suppliers.
     has_tax_identifier = vendor.vendor_id % 9 != 0
     has_average = vendor.vendor_id % 11 != 0
     registered_on = state.settings.start_date - timedelta(days=state.rng.randint(90, 1500))
@@ -431,7 +430,6 @@ def _invoice_record(state: _State, invoice: _Invoice, invoice_ids: dict[int, int
         "invoice_id": str(invoice_ids[invoice.key]),
         "vendor_code": invoice.vendor_code,
         "invoice_number": invoice.invoice_number,
-        # Different entry habits: the same barcode arrives with or without separators.
         "barcode": state.rng.choice((digits, grouped, grouped.replace(" ", "."))),
         "amount": str(invoice.amount),
         "issue_date": invoice.issue_date.isoformat(),

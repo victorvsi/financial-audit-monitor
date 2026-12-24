@@ -1,7 +1,6 @@
 name: Daily audit
 
-# Each execution starts with an empty PostgreSQL and rebuilds everything from the seed.
-# It shows that the pipeline is reproducible; it does not accumulate history.
+# Each execution starts with an empty database, so no history is kept.
 on:
   schedule:
     - cron: "0 6 * * *" # 06:00 UTC

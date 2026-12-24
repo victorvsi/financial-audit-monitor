@@ -8,7 +8,7 @@
 
 ## How to test
 
-- [ ] Automated tests pass (`<test-command>`)
+- [ ] Automated tests pass (`uv run pytest`)
 - [ ] Manual check: <!-- steps -->
 
 ## Checklist

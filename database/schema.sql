@@ -22,8 +22,7 @@ CREATE TABLE IF NOT EXISTS vendors (
     created_at             TIMESTAMPTZ NOT NULL
 );
 
--- normalized_barcode is deliberately not unique: repeated values are what the
--- duplicate rule looks for, so they must reach the database.
+-- normalized_barcode is not unique because the duplicate rule looks for repeated values.
 CREATE TABLE IF NOT EXISTS invoices (
     invoice_id          BIGINT PRIMARY KEY,
     vendor_id           BIGINT REFERENCES vendors (vendor_id),

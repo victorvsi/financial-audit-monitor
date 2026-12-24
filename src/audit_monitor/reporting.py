@@ -10,7 +10,6 @@ from sqlalchemy import Connection, Engine
 
 from audit_monitor.metrics import evaluate_run
 
-# Reports for people and other tools.
 REPORTS = {
     "audit_findings": """
         SELECT finding_id, rule_code, entity_type, entity_id, severity, detected_amount,
@@ -28,7 +27,7 @@ REPORTS = {
         ORDER BY potential_exposure DESC, vendor_reference""",
 }
 
-# Tables of the Power BI model, at the grain of the database.
+# Source of the Power BI model.
 MODEL_TABLES = {
     "suppliers": """
         SELECT vendor_id, vendor_code, vendor_name, approval_limit, status

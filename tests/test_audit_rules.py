@@ -87,9 +87,6 @@ def ledger(engine, run_id):
     return Ledger(engine, run_id)
 
 
-# Duplicate invoices
-
-
 def test_every_repetition_of_a_barcode_is_reported_except_the_first(ledger):
     first = ledger.invoice(barcode="9" * 20, day=0, amount="100")
     second = ledger.invoice(barcode="9" * 20, day=3, amount="100")
@@ -115,9 +112,6 @@ def test_a_corrected_invoice_is_not_a_duplicate_of_the_one_it_replaces(ledger):
     ledger.invoice(barcode="9" * 20, day=5, replaces=original)
 
     assert ledger.findings(RuleCode.DUPLICATE_INVOICE) == []
-
-
-# Unusual supplier amounts
 
 
 def test_an_amount_far_from_the_supplier_history_is_reported(ledger):
@@ -176,9 +170,6 @@ def test_a_large_deviation_of_a_tiny_amount_is_not_reported(ledger):
     assert ledger.findings(RuleCode.SUPPLIER_DEVIATION) == []
 
 
-# Unknown suppliers
-
-
 def test_unregistered_and_invalid_references_are_told_apart(ledger):
     ledger.invoice(vendor=None, reference="VND-9000")
     ledger.invoice(vendor=None, reference="TEMP01")
@@ -193,9 +184,6 @@ def test_a_supplier_with_missing_optional_metadata_is_known(ledger):
     ledger.invoice(vendor=1)
 
     assert ledger.findings(RuleCode.UNKNOWN_SUPPLIER) == []
-
-
-# Payment splitting
 
 
 def test_payments_that_exceed_the_limit_together_are_reported_with_their_ids(ledger):
@@ -234,9 +222,6 @@ def test_escalated_payments_did_not_avoid_the_control(ledger):
     ledger.payment("900", day=1, status="ESCALATED")
 
     assert ledger.findings(RuleCode.PAYMENT_SPLITTING) == []
-
-
-# Rule execution
 
 
 def test_running_the_rules_twice_in_one_run_cannot_duplicate_findings(ledger):

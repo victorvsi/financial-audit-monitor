@@ -127,7 +127,7 @@ def validate_source(source: dict[str, list[dict[str, str]]]) -> ValidatedData:
 
 
 def load(engine: Engine, run_id: UUID, data: ValidatedData) -> dict[str, int]:
-    """Load everything in one transaction: a failure leaves no partial data behind."""
+    """Load everything in one transaction."""
     rejections: list[dict[str, Any]] = [{"run_id": run_id} | vars(r) for r in data.rejections]
     with engine.begin() as connection:
         inserted = {

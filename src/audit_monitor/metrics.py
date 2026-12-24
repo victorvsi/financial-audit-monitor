@@ -21,7 +21,7 @@ class AnomalyKey(NamedTuple):
 
 @dataclass(frozen=True)
 class Metrics:
-    """A ratio is None when its denominator is zero: "nothing to measure" is not a score."""
+    """A ratio is None when its denominator is zero."""
 
     expected: int
     detected: int
