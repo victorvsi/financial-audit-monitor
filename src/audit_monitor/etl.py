@@ -88,8 +88,14 @@ def validate_source(source: dict[str, list[dict[str, str]]]) -> ValidatedData:
                     Rejection(table, raw.get(key, ""), str(error), json.dumps(raw))
                 )
 
-    collect("vendors", "vendor_id", data.vendors, validate_vendor)
-    vendor_ids = {row["vendor_code"]: row["vendor_id"] for row in data.vendors}
+    vendor_ids: dict[str, int] = {}
+
+    def vendor(raw: RawRecord) -> Row:
+        row = validate_vendor(raw, set(vendor_ids.values()), set(vendor_ids))
+        vendor_ids[row["vendor_code"]] = row["vendor_id"]
+        return row
+
+    collect("vendors", "vendor_id", data.vendors, vendor)
 
     invoice_ids: set[int] = set()
 

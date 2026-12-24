@@ -109,11 +109,11 @@ def normalize_barcode(value: str) -> str:
     return digits
 
 
-def validate_vendor(raw: RawRecord) -> Row:
+def validate_vendor(raw: RawRecord, accepted_ids: set[int], accepted_codes: set[str]) -> Row:
     reader = _Reader(raw)
     row = {
         "vendor_id": reader.parsed("vendor_id", parse_id),
-        "vendor_code": reader.text("vendor_code"),
+        "vendor_code": reader.text("vendor_code").upper(),
         "vendor_name": reader.text("vendor_name"),
         "tax_identifier": reader.optional_text("tax_identifier"),
         "average_invoice_amount": reader.parsed(
@@ -125,6 +125,10 @@ def validate_vendor(raw: RawRecord) -> Row:
     }
     if row["approval_limit"] == 0:
         reader.problems.append("approval_limit must be positive")
+    if row["vendor_id"] in accepted_ids:
+        reader.problems.append("vendor_id was already received")
+    if row["vendor_code"] in accepted_codes:
+        reader.problems.append("vendor_code was already received")
     reader.finish()
     return row
 

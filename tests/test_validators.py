@@ -12,6 +12,16 @@ from audit_monitor.validators import (
 )
 
 VENDOR_IDS = {"VND-0001": 1}
+VENDOR = {
+    "vendor_id": "1",
+    "vendor_code": "VND-0001",
+    "vendor_name": "Demo",
+    "tax_identifier": "",
+    "average_invoice_amount": "",
+    "approval_limit": "100",
+    "status": "ACTIVE",
+    "created_at": "2025-01-01T00:00:00+00:00",
+}
 INVOICE = {
     "invoice_id": "10",
     "vendor_code": "VND-0001",
@@ -132,18 +142,26 @@ def test_invalid_payments_are_rejected_with_the_reason(changes, reason):
 
 
 def test_vendor_with_missing_optional_metadata_is_valid():
-    row = validate_vendor(
-        {
-            "vendor_id": "1",
-            "vendor_code": "VND-0001",
-            "vendor_name": "Demo",
-            "tax_identifier": "",
-            "average_invoice_amount": "",
-            "approval_limit": "100",
-            "status": "ACTIVE",
-            "created_at": "2025-01-01T00:00:00+00:00",
-        }
-    )
+    row = validate_vendor(VENDOR, set(), set())
 
     assert row["tax_identifier"] is None
     assert row["average_invoice_amount"] is None
+
+
+def test_vendor_code_is_normalized_like_the_invoice_reference():
+    vendor = validate_vendor(VENDOR | {"vendor_code": "vnd-0001"}, set(), set())
+    invoice = validate_invoice(INVOICE | {"vendor_code": "vnd-0001"}, VENDOR_IDS, set())
+
+    assert vendor["vendor_code"] == invoice["vendor_reference"] == "VND-0001"
+
+
+@pytest.mark.parametrize(
+    ("changes", "reason"),
+    [
+        ({"vendor_id": "5"}, "vendor_id was already received"),
+        ({"vendor_code": "vnd-0005"}, "vendor_code was already received"),
+    ],
+)
+def test_repeated_vendors_are_rejected_with_the_reason(changes, reason):
+    with pytest.raises(RejectedRecordError, match=reason):
+        validate_vendor(VENDOR | changes, {5}, {"VND-0005"})
