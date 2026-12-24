@@ -1,0 +1,99 @@
+{
+  "run_id": "7e2ffed8-b0a4-4051-a4d8-9e7fbd6ea782",
+  "overall": {
+    "expected": 72,
+    "detected": 70,
+    "true_positives": 67,
+    "false_positives": 3,
+    "false_negatives": 5,
+    "precision": 0.9571,
+    "recall": 0.9306,
+    "f1_score": 0.9437
+  },
+  "by_rule": {
+    "DUPLICATE_INVOICE": {
+      "expected": 20,
+      "detected": 18,
+      "true_positives": 18,
+      "false_positives": 0,
+      "false_negatives": 2,
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1_score": 0.9474
+    },
+    "SUPPLIER_DEVIATION": {
+      "expected": 25,
+      "detected": 24,
+      "true_positives": 24,
+      "false_positives": 0,
+      "false_negatives": 1,
+      "precision": 1.0,
+      "recall": 0.96,
+      "f1_score": 0.9796
+    },
+    "UNKNOWN_SUPPLIER": {
+      "expected": 17,
+      "detected": 17,
+      "true_positives": 17,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "PAYMENT_SPLITTING": {
+      "expected": 10,
+      "detected": 11,
+      "true_positives": 8,
+      "false_positives": 3,
+      "false_negatives": 2,
+      "precision": 0.7273,
+      "recall": 0.8,
+      "f1_score": 0.7619
+    }
+  },
+  "false_positives": [
+    {
+      "rule_code": "PAYMENT_SPLITTING",
+      "entity_type": "obligation",
+      "entity_id": "PO-00064"
+    },
+    {
+      "rule_code": "PAYMENT_SPLITTING",
+      "entity_type": "obligation",
+      "entity_id": "PO-00066"
+    },
+    {
+      "rule_code": "PAYMENT_SPLITTING",
+      "entity_type": "obligation",
+      "entity_id": "PO-00068"
+    }
+  ],
+  "false_negatives": [
+    {
+      "rule_code": "DUPLICATE_INVOICE",
+      "entity_type": "invoice",
+      "entity_id": "123"
+    },
+    {
+      "rule_code": "DUPLICATE_INVOICE",
+      "entity_type": "invoice",
+      "entity_id": "435"
+    },
+    {
+      "rule_code": "PAYMENT_SPLITTING",
+      "entity_type": "obligation",
+      "entity_id": "PO-00028"
+    },
+    {
+      "rule_code": "PAYMENT_SPLITTING",
+      "entity_type": "obligation",
+      "entity_id": "PO-00043"
+    },
+    {
+      "rule_code": "SUPPLIER_DEVIATION",
+      "entity_type": "invoice",
+      "entity_id": "921"
+    }
+  ]
+}

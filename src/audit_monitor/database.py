@@ -1,6 +1,7 @@
 """Database access: schema setup, append-only loads and execution history."""
 
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -20,7 +21,6 @@ VIEWS = (
     "vw_vendor_risk",
     "vw_audit_metrics",
 )
-# Children first, so that foreign keys never block the deletion.
 ALL_TABLES = (
     "audit_findings",
     "etl_rejections",
@@ -47,10 +47,29 @@ def initialize_schema(engine: Engine, directory: Path = DATABASE_DIR) -> None:
             connection.exec_driver_sql(file.read_text(encoding="utf-8"))
 
 
+@contextmanager
+def temporary_database(settings: DatabaseSettings, name: str) -> Iterator[Engine]:
+    """Create an empty database with the schema applied and drop it at the end."""
+    server = create_engine(settings, "postgres").execution_options(isolation_level="AUTOCOMMIT")
+    quoted = server.dialect.identifier_preparer.quote(name)
+    drop = sa.text(f"DROP DATABASE IF EXISTS {quoted} WITH (FORCE)")
+    engine = create_engine(settings, name)
+    try:
+        with server.connect() as connection:
+            connection.execute(drop)
+            connection.execute(sa.text(f"CREATE DATABASE {quoted}"))
+        initialize_schema(engine)
+        yield engine
+    finally:
+        engine.dispose()
+        with server.connect() as connection:
+            connection.execute(drop)
+        server.dispose()
+
+
 def reset_data(engine: Engine) -> None:
     with engine.begin() as connection:
-        for name in ALL_TABLES:
-            connection.execute(sa.delete(sa.table(name)))
+        connection.execute(sa.text(f"TRUNCATE {', '.join(ALL_TABLES)} RESTART IDENTITY"))
 
 
 def table_for(name: str, columns: Sequence[str]) -> sa.TableClause:

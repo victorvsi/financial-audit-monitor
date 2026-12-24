@@ -1,30 +1,17 @@
 from uuid import UUID
 
 import pytest
-import sqlalchemy as sa
 
 from audit_monitor.config import CONFIG_DIR, DatabaseSettings, GeneratorSettings
-from audit_monitor.database import create_engine, initialize_schema, reset_data, start_run
+from audit_monitor.database import reset_data, start_run, temporary_database
 from audit_monitor.generator import generate_dataset, write_dataset
-
-TEST_DATABASE = "audit_monitor_test"
 
 
 @pytest.fixture(scope="session")
 def test_engine():
     """Engine of a separate database, so that tests never touch the development data."""
-    settings = DatabaseSettings()
-    server = create_engine(settings, "postgres").execution_options(isolation_level="AUTOCOMMIT")
-    with server.connect() as connection:
-        connection.execute(sa.text(f"DROP DATABASE IF EXISTS {TEST_DATABASE} WITH (FORCE)"))
-        connection.execute(sa.text(f"CREATE DATABASE {TEST_DATABASE}"))
-    engine = create_engine(settings, TEST_DATABASE)
-    initialize_schema(engine)
-    yield engine
-    engine.dispose()
-    with server.connect() as connection:
-        connection.execute(sa.text(f"DROP DATABASE IF EXISTS {TEST_DATABASE} WITH (FORCE)"))
-    server.dispose()
+    with temporary_database(DatabaseSettings(), "audit_monitor_test") as engine:
+        yield engine
 
 
 @pytest.fixture

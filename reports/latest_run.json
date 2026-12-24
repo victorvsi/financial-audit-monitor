@@ -1,0 +1,10 @@
+{
+  "run_id": "7e2ffed8-b0a4-4051-a4d8-9e7fbd6ea782",
+  "status": "COMPLETED",
+  "started_at": "2026-12-24T08:11:46+00:00",
+  "completed_at": "2026-12-24T08:11:46+00:00",
+  "execution_duration_seconds": 0.37,
+  "records_processed": 2144,
+  "records_rejected": 22,
+  "findings_count": 70
+}

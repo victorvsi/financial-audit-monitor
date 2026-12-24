@@ -1,0 +1,23 @@
+rejection_id,source_table,source_record_id,rejection_reason
+1,invoices,1001,invoice_number is required
+2,invoices,1002,amount must not be negative
+3,invoices,1003,due_date is before issue_date
+4,invoices,1004,issue_date is not a valid date
+5,invoices,1005,amount has more than two decimal places
+6,invoices,1006,vendor_code is required
+7,invoices,1,invoice_id was already received
+8,invoices,1008,invoice_number is required
+9,invoices,1009,amount must not be negative
+10,invoices,1010,due_date is before issue_date
+11,invoices,1011,issue_date is not a valid date
+12,invoices,1012,amount has more than two decimal places
+13,invoices,1013,vendor_code is required
+14,invoices,1,invoice_id was already received
+15,payments,1001,invoice_id does not refer to an accepted invoice
+16,payments,1002,amount is not a number
+17,payments,1003,payment_reference was already received
+18,payments,1004,vendor_code differs from the invoice
+19,payments,1005,invoice_id does not refer to an accepted invoice
+20,payments,1006,amount is not a number
+21,payments,1007,payment_reference was already received
+22,payments,1008,vendor_code differs from the invoice

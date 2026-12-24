@@ -1,0 +1,71 @@
+finding_id,rule_code,entity_type,entity_id,severity,detected_amount,description,supplier,detected_at,investigation_status
+1,DUPLICATE_INVOICE,invoice,92,HIGH,8480.00,"Billing identifier 99915978044664309422 of supplier VND-0030 appears on 2 invoices (28, 92). Invoice 28 was issued first.",VND-0030,2026-12-24T08:11:46+00:00,OPEN
+2,DUPLICATE_INVOICE,invoice,156,HIGH,9081.45,"Billing identifier 99915028615787642884 of supplier VND-0039 appears on 2 invoices (100, 156). Invoice 100 was issued first.",VND-0039,2026-12-24T08:11:46+00:00,OPEN
+3,DUPLICATE_INVOICE,invoice,176,HIGH,6763.75,"Billing identifier 99924195964936165341 of supplier VND-0012 appears on 2 invoices (136, 176). Invoice 136 was issued first.",VND-0012,2026-12-24T08:11:46+00:00,OPEN
+4,DUPLICATE_INVOICE,invoice,202,HIGH,523.81,"Billing identifier 99913824748430958791 of supplier VND-0042 appears on 2 invoices (177, 202). Invoice 177 was issued first.",VND-0042,2026-12-24T08:11:46+00:00,OPEN
+5,DUPLICATE_INVOICE,invoice,275,HIGH,4716.38,"Billing identifier 99952959236573123965 of supplier VND-0008 appears on 2 invoices (210, 275). Invoice 210 was issued first.",VND-0008,2026-12-24T08:11:46+00:00,OPEN
+6,DUPLICATE_INVOICE,invoice,295,HIGH,10940.89,"Billing identifier 99975825290409401216 of supplier VND-0043 appears on 2 invoices (209, 295). Invoice 209 was issued first.",VND-0043,2026-12-24T08:11:46+00:00,OPEN
+7,DUPLICATE_INVOICE,invoice,338,HIGH,9190.44,"Billing identifier 99948700516651151735 of supplier VND-0041 appears on 2 invoices (316, 338). Invoice 316 was issued first.",VND-0041,2026-12-24T08:11:46+00:00,OPEN
+8,DUPLICATE_INVOICE,invoice,410,HIGH,10004.95,"Billing identifier 99992141802506495055 of supplier VND-0032 appears on 2 invoices (320, 410). Invoice 320 was issued first.",VND-0032,2026-12-24T08:11:46+00:00,OPEN
+9,DUPLICATE_INVOICE,invoice,522,HIGH,1095.69,"Billing identifier 99942078834345764205 of supplier TEMP07 appears on 2 invoices (462, 522). Invoice 462 was issued first.",TEMP07,2026-12-24T08:11:46+00:00,OPEN
+10,DUPLICATE_INVOICE,invoice,593,HIGH,5360.00,"Billing identifier 99949498137462073203 of supplier VND-0015 appears on 2 invoices (487, 593). Invoice 487 was issued first.",VND-0015,2026-12-24T08:11:46+00:00,OPEN
+11,DUPLICATE_INVOICE,invoice,600,HIGH,2265.41,"Billing identifier 99940716634650914869 of supplier VND-0024 appears on 2 invoices (564, 600). Invoice 564 was issued first.",VND-0024,2026-12-24T08:11:46+00:00,OPEN
+12,DUPLICATE_INVOICE,invoice,634,HIGH,1098.04,"Billing identifier 99998509240885298774 of supplier VND-0018 appears on 2 invoices (609, 634). Invoice 609 was issued first.",VND-0018,2026-12-24T08:11:46+00:00,OPEN
+13,DUPLICATE_INVOICE,invoice,724,HIGH,1117.42,"Billing identifier 99916418862135821692 of supplier VND-0009 appears on 2 invoices (692, 724). Invoice 692 was issued first.",VND-0009,2026-12-24T08:11:46+00:00,OPEN
+14,DUPLICATE_INVOICE,invoice,752,HIGH,967.93,"Billing identifier 99991623811246422283 of supplier VND-0017 appears on 2 invoices (682, 752). Invoice 682 was issued first.",VND-0017,2026-12-24T08:11:46+00:00,OPEN
+15,DUPLICATE_INVOICE,invoice,766,HIGH,3836.04,"Billing identifier 99924749354180677681 of supplier VND-0023 appears on 2 invoices (739, 766). Invoice 739 was issued first.",VND-0023,2026-12-24T08:11:46+00:00,OPEN
+16,DUPLICATE_INVOICE,invoice,812,HIGH,1917.46,"Billing identifier 99987474996818170550 of supplier VND-0031 appears on 2 invoices (776, 812). Invoice 776 was issued first.",VND-0031,2026-12-24T08:11:46+00:00,OPEN
+17,DUPLICATE_INVOICE,invoice,828,HIGH,3592.13,"Billing identifier 99947940420993808795 of supplier VND-0028 appears on 2 invoices (807, 828). Invoice 807 was issued first.",VND-0028,2026-12-24T08:11:46+00:00,OPEN
+18,DUPLICATE_INVOICE,invoice,848,HIGH,2152.30,"Billing identifier 99967087912786554593 of supplier TEMP11 appears on 2 invoices (748, 848). Invoice 748 was issued first.",TEMP11,2026-12-24T08:11:46+00:00,OPEN
+19,SUPPLIER_DEVIATION,invoice,364,MEDIUM,5123.86,"Amount 5123.86 is 35.8 deviations away from 1119.66, the median of 5 earlier invoices of supplier VND-0009.",VND-0009,2026-12-24T08:11:46+00:00,OPEN
+20,SUPPLIER_DEVIATION,invoice,368,MEDIUM,12332.25,"Amount 12332.25 is 36.8 deviations away from 2637.02, the median of 6 earlier invoices of supplier VND-0034.",VND-0034,2026-12-24T08:11:46+00:00,OPEN
+21,SUPPLIER_DEVIATION,invoice,389,MEDIUM,23711.57,"Amount 23711.57 is 34.2 deviations away from 5360.00, the median of 9 earlier invoices of supplier VND-0015.",VND-0015,2026-12-24T08:11:46+00:00,OPEN
+22,SUPPLIER_DEVIATION,invoice,401,MEDIUM,12129.23,"Amount 12129.23 is 17.8 deviations away from 3821.80, the median of 7 earlier invoices of supplier VND-0019.",VND-0019,2026-12-24T08:11:46+00:00,OPEN
+23,SUPPLIER_DEVIATION,invoice,438,MEDIUM,5302.73,"Amount 5302.73 is 9.5 deviations away from 2715.66, the median of 8 earlier invoices of supplier VND-0020.",VND-0020,2026-12-24T08:11:46+00:00,OPEN
+24,SUPPLIER_DEVIATION,invoice,489,MEDIUM,3931.04,"Amount 3931.04 is 5.0 deviations away from 1683.53, the median of 13 earlier invoices of supplier VND-0029.",VND-0029,2026-12-24T08:11:46+00:00,OPEN
+25,SUPPLIER_DEVIATION,invoice,620,MEDIUM,1679.27,"Amount 1679.27 is 17.1 deviations away from 571.57, the median of 12 earlier invoices of supplier VND-0042.",VND-0042,2026-12-24T08:11:46+00:00,OPEN
+26,SUPPLIER_DEVIATION,invoice,664,MEDIUM,895.10,"Amount 895.10 is 7.1 deviations away from 3075.38, the median of 11 earlier invoices of supplier VND-0028.",VND-0028,2026-12-24T08:11:46+00:00,OPEN
+27,SUPPLIER_DEVIATION,invoice,707,MEDIUM,10180.99,"Amount 10180.99 is 15.0 deviations away from 4079.93, the median of 11 earlier invoices of supplier VND-0027.",VND-0027,2026-12-24T08:11:46+00:00,OPEN
+28,SUPPLIER_DEVIATION,invoice,708,MEDIUM,21992.14,"Amount 21992.14 is 7.5 deviations away from 10449.93, the median of 11 earlier invoices of supplier VND-0043.",VND-0043,2026-12-24T08:11:46+00:00,OPEN
+29,SUPPLIER_DEVIATION,invoice,726,MEDIUM,28047.70,"Amount 28047.70 is 37.3 deviations away from 5928.17, the median of 13 earlier invoices of supplier VND-0046.",VND-0046,2026-12-24T08:11:46+00:00,OPEN
+30,SUPPLIER_DEVIATION,invoice,754,MEDIUM,1260.81,"Amount 1260.81 is 6.0 deviations away from 10449.93, the median of 12 earlier invoices of supplier VND-0043.",VND-0043,2026-12-24T08:11:46+00:00,OPEN
+31,SUPPLIER_DEVIATION,invoice,765,MEDIUM,15233.68,"Amount 15233.68 is 23.7 deviations away from 4525.47, the median of 16 earlier invoices of supplier VND-0026.",VND-0026,2026-12-24T08:11:46+00:00,OPEN
+32,SUPPLIER_DEVIATION,invoice,769,MEDIUM,684.43,"Amount 684.43 is 8.5 deviations away from 4536.37, the median of 17 earlier invoices of supplier VND-0026.",VND-0026,2026-12-24T08:11:46+00:00,OPEN
+33,SUPPLIER_DEVIATION,invoice,773,MEDIUM,7480.26,"Amount 7480.26 is 17.7 deviations away from 1699.32, the median of 21 earlier invoices of supplier VND-0029.",VND-0029,2026-12-24T08:11:46+00:00,OPEN
+34,SUPPLIER_DEVIATION,invoice,781,MEDIUM,1116.67,"Amount 1116.67 is 8.8 deviations away from 9081.45, the median of 23 earlier invoices of supplier VND-0039.",VND-0039,2026-12-24T08:11:46+00:00,OPEN
+35,SUPPLIER_DEVIATION,invoice,788,MEDIUM,7142.97,"Amount 7142.97 is 7.5 deviations away from 3836.04, the median of 13 earlier invoices of supplier VND-0023.",VND-0023,2026-12-24T08:11:46+00:00,OPEN
+36,SUPPLIER_DEVIATION,invoice,803,MEDIUM,9382.64,"Amount 9382.64 is 16.9 deviations away from 3490.18, the median of 17 earlier invoices of supplier VND-0004.",VND-0004,2026-12-24T08:11:46+00:00,OPEN
+37,SUPPLIER_DEVIATION,invoice,839,MEDIUM,11270.13,"Amount 11270.13 is 5.8 deviations away from 6920.89, the median of 26 earlier invoices of supplier VND-0044.",VND-0044,2026-12-24T08:11:46+00:00,OPEN
+38,SUPPLIER_DEVIATION,invoice,856,MEDIUM,2635.41,"Amount 2635.41 is 16.4 deviations away from 999.44, the median of 16 earlier invoices of supplier VND-0022.",VND-0022,2026-12-24T08:11:46+00:00,OPEN
+39,SUPPLIER_DEVIATION,invoice,869,MEDIUM,10031.98,"Amount 10031.98 is 41.6 deviations away from 1945.05, the median of 16 earlier invoices of supplier VND-0031.",VND-0031,2026-12-24T08:11:46+00:00,OPEN
+40,SUPPLIER_DEVIATION,invoice,896,MEDIUM,16335.28,"Amount 16335.28 is 29.3 deviations away from 4018.17, the median of 16 earlier invoices of supplier VND-0023.",VND-0023,2026-12-24T08:11:46+00:00,OPEN
+41,SUPPLIER_DEVIATION,invoice,904,MEDIUM,17733.36,"Amount 17733.36 is 30.7 deviations away from 3297.03, the median of 17 earlier invoices of supplier VND-0033.",VND-0033,2026-12-24T08:11:46+00:00,OPEN
+42,SUPPLIER_DEVIATION,invoice,922,MEDIUM,1599.91,"Amount 1599.91 is 6.0 deviations away from 999.44, the median of 20 earlier invoices of supplier VND-0022.",VND-0022,2026-12-24T08:11:46+00:00,OPEN
+43,UNKNOWN_SUPPLIER,invoice,31,HIGH,3444.41,Supplier VND-9009 is not in the registry.,VND-9009,2026-12-24T08:11:46+00:00,OPEN
+44,UNKNOWN_SUPPLIER,invoice,142,HIGH,1588.44,Supplier VND-9004 is not in the registry.,VND-9004,2026-12-24T08:11:46+00:00,OPEN
+45,UNKNOWN_SUPPLIER,invoice,203,HIGH,3104.60,Supplier VND-9005 is not in the registry.,VND-9005,2026-12-24T08:11:46+00:00,OPEN
+46,UNKNOWN_SUPPLIER,invoice,318,HIGH,976.82,"Supplier reference ""TEMP03"" is not a valid supplier code.",TEMP03,2026-12-24T08:11:46+00:00,OPEN
+47,UNKNOWN_SUPPLIER,invoice,444,HIGH,1533.37,Supplier VND-9000 is not in the registry.,VND-9000,2026-12-24T08:11:46+00:00,OPEN
+48,UNKNOWN_SUPPLIER,invoice,453,HIGH,357.64,Supplier VND-9013 is not in the registry.,VND-9013,2026-12-24T08:11:46+00:00,OPEN
+49,UNKNOWN_SUPPLIER,invoice,462,HIGH,1095.69,"Supplier reference ""TEMP07"" is not a valid supplier code.",TEMP07,2026-12-24T08:11:46+00:00,OPEN
+50,UNKNOWN_SUPPLIER,invoice,498,HIGH,2245.50,Supplier VND-9001 is not in the registry.,VND-9001,2026-12-24T08:11:46+00:00,OPEN
+51,UNKNOWN_SUPPLIER,invoice,522,HIGH,1095.69,"Supplier reference ""TEMP07"" is not a valid supplier code.",TEMP07,2026-12-24T08:11:46+00:00,OPEN
+52,UNKNOWN_SUPPLIER,invoice,612,HIGH,1191.64,Supplier VND-9008 is not in the registry.,VND-9008,2026-12-24T08:11:46+00:00,OPEN
+53,UNKNOWN_SUPPLIER,invoice,693,HIGH,1366.49,Supplier VND-9010 is not in the registry.,VND-9010,2026-12-24T08:11:46+00:00,OPEN
+54,UNKNOWN_SUPPLIER,invoice,748,HIGH,2152.30,"Supplier reference ""TEMP11"" is not a valid supplier code.",TEMP11,2026-12-24T08:11:46+00:00,OPEN
+55,UNKNOWN_SUPPLIER,invoice,763,HIGH,1082.33,Supplier VND-9002 is not in the registry.,VND-9002,2026-12-24T08:11:46+00:00,OPEN
+56,UNKNOWN_SUPPLIER,invoice,786,HIGH,1748.11,Supplier VND-9006 is not in the registry.,VND-9006,2026-12-24T08:11:46+00:00,OPEN
+57,UNKNOWN_SUPPLIER,invoice,848,HIGH,2152.30,"Supplier reference ""TEMP11"" is not a valid supplier code.",TEMP11,2026-12-24T08:11:46+00:00,OPEN
+58,UNKNOWN_SUPPLIER,invoice,892,HIGH,3967.04,Supplier VND-9012 is not in the registry.,VND-9012,2026-12-24T08:11:46+00:00,OPEN
+59,UNKNOWN_SUPPLIER,invoice,988,HIGH,2191.47,Supplier VND-9014 is not in the registry.,VND-9014,2026-12-24T08:11:46+00:00,OPEN
+60,PAYMENT_SPLITTING,obligation,PO-00016,HIGH,17997.13,3 payments for PO-00016 between 2026-07-24 and 2026-07-28 total 17997.13. Each one is below the approval limit of 10608.00.,VND-0005,2026-12-24T08:11:46+00:00,OPEN
+61,PAYMENT_SPLITTING,obligation,PO-00019,HIGH,2819.85,3 payments for PO-00019 between 2026-07-05 and 2026-07-10 total 2819.85. Each one is below the approval limit of 1664.00.,VND-0022,2026-12-24T08:11:46+00:00,OPEN
+62,PAYMENT_SPLITTING,obligation,PO-00022,HIGH,8908.35,3 payments for PO-00022 between 2026-03-06 and 2026-03-10 total 8908.35. Each one is below the approval limit of 5280.00.,VND-0033,2026-12-24T08:11:46+00:00,OPEN
+63,PAYMENT_SPLITTING,obligation,PO-00025,HIGH,2781.18,3 payments for PO-00025 between 2026-03-12 and 2026-03-18 total 2781.18. Each one is below the approval limit of 1664.00.,VND-0017,2026-12-24T08:11:46+00:00,OPEN
+64,PAYMENT_SPLITTING,obligation,PO-00031,HIGH,24452.77,3 payments for PO-00031 between 2026-05-15 and 2026-05-21 total 24452.77. Each one is below the approval limit of 14688.00.,VND-0040,2026-12-24T08:11:46+00:00,OPEN
+65,PAYMENT_SPLITTING,obligation,PO-00034,HIGH,8960.16,3 payments for PO-00034 between 2026-03-28 and 2026-04-01 total 8960.16. Each one is below the approval limit of 5280.00.,VND-0033,2026-12-24T08:11:46+00:00,OPEN
+66,PAYMENT_SPLITTING,obligation,PO-00037,HIGH,11635.13,3 payments for PO-00037 between 2026-05-17 and 2026-05-20 total 11635.13. Each one is below the approval limit of 6672.00.,VND-0038,2026-12-24T08:11:46+00:00,OPEN
+67,PAYMENT_SPLITTING,obligation,PO-00040,HIGH,7744.00,3 payments for PO-00040 between 2026-03-12 and 2026-03-18 total 7744.00. Each one is below the approval limit of 4512.00.,VND-0020,2026-12-24T08:11:46+00:00,OPEN
+68,PAYMENT_SPLITTING,obligation,PO-00064,HIGH,14819.58,2 payments for PO-00064 between 2026-05-08 and 2026-05-12 total 14819.58. Each one is below the approval limit of 12240.00.,VND-0002,2026-12-24T08:11:46+00:00,OPEN
+69,PAYMENT_SPLITTING,obligation,PO-00066,HIGH,12508.44,2 payments for PO-00066 between 2026-02-12 and 2026-02-16 total 12508.44. Each one is below the approval limit of 9872.00.,VND-0011,2026-12-24T08:11:46+00:00,OPEN
+70,PAYMENT_SPLITTING,obligation,PO-00068,HIGH,29118.08,2 payments for PO-00068 between 2026-04-15 and 2026-04-19 total 29118.08. Each one is below the approval limit of 23648.00.,VND-0016,2026-12-24T08:11:46+00:00,OPEN
