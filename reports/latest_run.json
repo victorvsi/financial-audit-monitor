@@ -1,9 +1,9 @@
 {
-  "run_id": "7e2ffed8-b0a4-4051-a4d8-9e7fbd6ea782",
+  "run_id": "999fd6f4-bfb9-41d0-bb59-bda53791e4bd",
   "status": "COMPLETED",
-  "started_at": "2026-12-24T08:11:46+00:00",
-  "completed_at": "2026-12-24T08:11:46+00:00",
-  "execution_duration_seconds": 0.37,
+  "started_at": "2026-12-24T08:15:22+00:00",
+  "completed_at": "2026-12-24T08:15:22+00:00",
+  "execution_duration_seconds": 0.325,
   "records_processed": 2144,
   "records_rejected": 22,
   "findings_count": 70

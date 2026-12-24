@@ -37,7 +37,8 @@ MODEL_TABLES = {
         SELECT invoice_id, vendor_id, vendor_reference, invoice_number, amount, issue_date, due_date
         FROM invoices ORDER BY invoice_id""",
     "payments": """
-        SELECT payment_id, invoice_id, obligation_reference, amount, payment_date, approval_status
+        SELECT payment_id, invoice_id, vendor_id, obligation_reference, amount, payment_date,
+               approval_status
         FROM payments ORDER BY payment_id""",
     "expected_anomalies": """
         SELECT expected_anomaly_id, rule_code, entity_type, entity_id, expected_amount, scenario_id
