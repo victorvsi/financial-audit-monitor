@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+Thumbs.db
+.DS_Store
+*.swp
+.idea/
+
+*.log
